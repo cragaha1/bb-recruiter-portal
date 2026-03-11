@@ -13,3 +13,9 @@ Tech Stack
 - Entity Framework Core
 - SQLite
 - Bootstrap
+
+
+To run locally:
+dotnet restore
+dotnet ef database update
+dotnet run
