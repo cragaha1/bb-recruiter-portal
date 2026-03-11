@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("RecruiterPortal")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b37a8d71a0963a9c44690c6596d9d8c13c7bcaf7")]
 [assembly: System.Reflection.AssemblyProductAttribute("RecruiterPortal")]
 [assembly: System.Reflection.AssemblyTitleAttribute("RecruiterPortal")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -1,0 +1,10 @@
+bin/
+obj/
+
+*.db
+*.sqlite
+*.log
+*.user
+
+wwwroot/uploads/*
+!wwwroot/uploads/.gitkeep
