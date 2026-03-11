@@ -16,6 +16,6 @@ Tech Stack
 
 
 To run locally:
-dotnet restore
-dotnet ef database update
-dotnet run
+- dotnet restore
+- dotnet ef database update
+- dotnet run
