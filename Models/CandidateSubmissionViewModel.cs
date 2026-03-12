@@ -12,6 +12,8 @@ namespace RecruiterPortal.Models
         [Required]
         [Display(Name = "Phone")]
         public string Phone { get; set; } = string.Empty;
+        [Display(Name = "Role")]
+        public string? Role { get; set; }
 
         [Display(Name = "Employer Name (Optional)")]
         public string? EmployerName { get; set; }

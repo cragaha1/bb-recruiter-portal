@@ -22,7 +22,21 @@
             @TempData["ErrorMessage"]
         </div>
     }
+    <!-- Search Bar -->
+    <form asp-action="Index" method="get" class="row g-2 mb-3">
+        <div class="col-md-6">
+            <input type="text"                   name="searchTerm" value="@ViewBag.SearchTerm" class="form-control"
+                   placeholder="Search by candidate, phone, role, employer, or email" />
+        </div>
 
+        <div class="col-auto">
+            <button type="submit" class="btn btn-outline-primary">Search</button>
+        </div>
+
+        <div class="col-auto">
+            <a asp-action="Index" class="btn btn-outline-secondary">Clear</a>
+        </div>
+    </form>
     <div class="card shadow-sm">
         <div class="card-body">
             @if (!Model.Any())
@@ -37,6 +51,7 @@
                             <tr>
                                 <th>Candidate Name</th>
                                 <th>Phone</th>
+                                <th>Role</th>
                                 <th>Employer Name</th>
                                 <th>Email</th>
                                 <th>Resume File</th>
@@ -50,6 +65,7 @@
                                 <tr>
                                     <td>@item.CandidateName</td>
                                     <td>@item.Phone</td>
+                                    <td>@item.Role</td>
                                     <td>@item.EmployerName</td>
                                     <td>@item.Email</td>
                                     <td>@item.ResumeFileName</td>

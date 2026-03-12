@@ -52,6 +52,10 @@ namespace RecruiterPortal.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("Role")
+                        .HasMaxLength(150)
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("StoredFileName")
                         .HasMaxLength(255)
                         .HasColumnType("TEXT");

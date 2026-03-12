@@ -33,6 +33,7 @@ namespace RecruiterPortal.Controllers
 
             string normalizedCandidateName = model.CandidateName.Trim();
             string normalizedPhone = model.Phone.Trim();
+            string normalizedRole = string.IsNullOrWhiteSpace(model.Role) ? string.Empty : model.Role.Trim();
             string normalizedEmployerName = string.IsNullOrWhiteSpace(model.EmployerName) ? string.Empty : model.EmployerName.Trim();
             string normalizedEmail = string.IsNullOrWhiteSpace(model.Email) ? string.Empty : model.Email.Trim();
 
@@ -80,6 +81,7 @@ namespace RecruiterPortal.Controllers
             {
                 CandidateName = normalizedCandidateName,
                 Phone = normalizedPhone,
+                Role = string.IsNullOrWhiteSpace(model.Role) ? null : normalizedRole,
                 EmployerName = string.IsNullOrWhiteSpace(model.EmployerName) ? null : normalizedEmployerName,
                 Email = string.IsNullOrWhiteSpace(model.Email) ? null : normalizedEmail,
                 ResumeFileName = originalFileName,
@@ -124,12 +126,38 @@ namespace RecruiterPortal.Controllers
             TempData["SuccessMessage"] = "Record deleted successfully.";
             return RedirectToAction(nameof(Index));
         }
+        // [HttpGet]
+        // public async Task<IActionResult> Index()
+        // {
+        //     var submissions = await _context.CandidateSubmissions
+        //         .OrderByDescending(x => x.CreatedAt)
+        //         .ToListAsync();
+
+        //     return View(submissions);
+        // }
         [HttpGet]
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string searchTerm)
         {
-            var submissions = await _context.CandidateSubmissions
+            IQueryable<CandidateSubmission> query = _context.CandidateSubmissions;
+
+            if (!string.IsNullOrWhiteSpace(searchTerm))
+            {
+                string term = searchTerm.Trim();
+
+                query = query.Where(x =>
+                    x.CandidateName.Contains(term) ||
+                    x.Phone.Contains(term) ||
+                    (x.Role != null && x.Role.Contains(term)) ||
+                    (x.EmployerName != null && x.EmployerName.Contains(term)) ||
+                    (x.Email != null && x.Email.Contains(term))
+                );
+            }
+
+            var submissions = await query
                 .OrderByDescending(x => x.CreatedAt)
                 .ToListAsync();
+
+            ViewBag.SearchTerm = searchTerm;
 
             return View(submissions);
         }

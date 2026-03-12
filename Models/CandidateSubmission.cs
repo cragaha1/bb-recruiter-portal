@@ -14,6 +14,8 @@ namespace RecruiterPortal.Models
         [Required]
         [StringLength(30)]
         public string Phone { get; set; } = string.Empty;
+        [StringLength(150)]
+        public string? Role { get; set; }
 
         [StringLength(150)]
         public string? EmployerName { get; set; }
